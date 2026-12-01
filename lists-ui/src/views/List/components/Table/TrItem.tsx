@@ -7,6 +7,7 @@ import { useIntl } from 'react-intl';
 interface TrItemProps extends TableTrProps {
   row: SpeciesListItem;
   fields: string[];
+  leadingClassification?: string[];
   classification: string[];
   editing: boolean;
 }
@@ -21,12 +22,22 @@ const tdStyles: MantineStyleProp = {
 export function TrItem({
   row,
   fields,
+  leadingClassification = [],
   classification,
   editing,
   ...rest
 }: TrItemProps) {
 
   const intl = useIntl();
+
+  const renderClassificationCell = (key: string) => (
+    <Table.Td key={key} style={tdStyles}>
+      {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
+      {key === "matchType" 
+        ? intl.formatMessage({ id: `classification.${(row.classification as any)?.[key]}` })
+        : (row.classification as any)?.[key]}
+    </Table.Td>
+  );
 
   return (
     <Table.Tr
@@ -36,6 +47,7 @@ export function TrItem({
       }}
       {...rest}
     >
+      {leadingClassification.map(renderClassificationCell)}
       <Table.Td width='auto'>{row.suppliedName || row.scientificName}</Table.Td>
       <Table.Td width='auto'>
         {row.classification?.scientificName ? (
@@ -62,14 +74,7 @@ export function TrItem({
         </Table.Td>
       ))}
       {editing && <Table.Td />}
-      {classification.map((key) => (
-        <Table.Td key={key} style={tdStyles}>
-          {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
-          {key === "matchType" 
-            ? intl.formatMessage({ id: `classification.${(row.classification as any)?.[key]}` })
-            : (row.classification as any)?.[key]}
-        </Table.Td>
-      ))}
+      {classification.map(renderClassificationCell)}
     </Table.Tr>
   );
 }

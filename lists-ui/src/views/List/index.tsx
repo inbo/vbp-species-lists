@@ -90,7 +90,8 @@ enum SortDirection {
 }
 
 const MAX_ENTRIES = 10000; // ES maximumDocuments limit (see elastic.maximumDocuments config in lists-service)
-const classificationFields = ['family', 'kingdom', 'vernacularName', 'matchType'];
+const leadingClassificationFields = ['vernacularName'];
+const classificationFields = ['family', 'kingdom', 'matchType'];
 
 function List() {
   const { id } = useParams();
@@ -736,6 +737,20 @@ function List() {
                   >
                     <Table.Thead>
                     <Table.Tr>
+                      {leadingClassificationFields.map((field) => (
+                      <ThSortable
+                        key={field}
+                        active={sort === `classification.${field}`}
+                        dir={dir}
+                        onSort={() =>
+                        handleSortClick(`classification.${field}`)
+                        }
+                      >
+                        <FormattedMessage
+                        id={`classification.${field}`}
+                        />
+                      </ThSortable>
+                      ))}
                       <ThSortable
                       active={sort === 'scientificName'}
                       dir={dir}
@@ -797,6 +812,7 @@ function List() {
                       key={item.id}
                       row={item}
                       fields={meta!.fieldList}
+                      leadingClassification={leadingClassificationFields}
                       classification={classificationFields}
                       editing={editing}
                       onClick={() => handleRowClick(item)}
