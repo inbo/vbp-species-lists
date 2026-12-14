@@ -507,10 +507,10 @@
   resolved "https://registry.yarnpkg.com/@humanwhocodes/retry/-/retry-0.4.3.tgz#c2b9d2e374ee62c586d3adbea87199b1d7a7a6ba"
   integrity sha512-bV0Tgo9K4hfPCek+aMAn81RppFKv2ySDQeMoSZuvTASywNTnVJCArCZE2FWqpvIatKu7VMRLWlR1EazvVhDyhQ==
 
-"@inbo/vbp-branding@^1.3.0":
-  version "1.3.0"
-  resolved "https://npm.pkg.github.com/download/@inbo/vbp-branding/1.3.0/e2a3408bfe7bcd0fa7fe3d5994f230d183fc3775#e2a3408bfe7bcd0fa7fe3d5994f230d183fc3775"
-  integrity sha512-yfIC2DaACaZOCifs6Z6mKfY+vSPGFGjdW2KJFtoviZlE0VzwALM6v72YT6iPys2eGGIyXJzi8RTg8JLs5hh0DA==
+"@inbo/vbp-branding@^1.4.0":
+  version "1.4.0"
+  resolved "https://npm.pkg.github.com/download/@inbo/vbp-branding/1.4.0/c4af42cb4177c500f03691beb980ef27d0fbdd28#c4af42cb4177c500f03691beb980ef27d0fbdd28"
+  integrity sha512-mBrvyDPkHIJ0A4Ilx1XI1FKANwwVfOCO8MIIlA30kE7TmSCffAI6HJF8+Rirjv1dbFga7pwNnJXypdxB6Bg8kw==
 
 "@jridgewell/gen-mapping@^0.3.12", "@jridgewell/gen-mapping@^0.3.5":
   version "0.3.13"
