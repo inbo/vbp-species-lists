@@ -5,12 +5,14 @@ import "@mantine/notifications/styles.css";
 import "@mantine/nprogress/styles.css";
 
 import {
+  cssVariablesResolver,
   defaultMessages,
   theme,
+  vbpColorSchemeManager,
   VBPAuthProviderWrapper,
   VBPIntlProviderWrapper,
 } from "@inbo/vbp-branding";
-import { ColorSchemeScript, MantineProvider } from "@mantine/core";
+import { MantineProvider } from "@mantine/core";
 import { ModalsProvider } from "@mantine/modals";
 import { Notifications } from "@mantine/notifications";
 import { CookiesProvider } from "react-cookie";
@@ -25,6 +27,9 @@ import nl from "./locale/nl.json";
 // Application
 import App from "./App";
 
+// INBO/VBP: light or dark mode and colours as chosen on the portal's profile page
+const colorSchemeManager = vbpColorSchemeManager();
+
 // `domain` is used as the silent-renew redirect target, so it must be absolute.
 const APP_URL = new URL(import.meta.env.BASE_URL, window.location.origin).href;
 
@@ -38,8 +43,12 @@ function Main() {
         scope={import.meta.env.VITE_AUTH_SCOPE}
         authCookieDomain={import.meta.env.VITE_AUTH_COOKIE_DOMAIN}
       >
-        <ColorSchemeScript defaultColorScheme="auto" />
-        <MantineProvider theme={theme} defaultColorScheme="auto">
+        <MantineProvider
+          theme={theme}
+          defaultColorScheme="light"
+          colorSchemeManager={colorSchemeManager}
+          cssVariablesResolver={cssVariablesResolver}
+        >
           <VBPIntlProviderWrapper
             initialMessages={{ ...defaultMessages.nl, ...nl }}
             messagesLoader={async (loc: "en" | "nl") =>

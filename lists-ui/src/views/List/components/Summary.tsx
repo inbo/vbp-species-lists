@@ -2,7 +2,8 @@ import {
   Badge,
   Group,
   GroupProps,
-  Tooltip
+  Tooltip,
+  useComputedColorScheme
 } from '@mantine/core';
 import { useIntl } from 'react-intl';
 
@@ -82,6 +83,8 @@ export function Summary({ meta, ...rest }: SummaryProps) {
   const ala = useALA();
   const intl = useIntl();
   const { constraints } = useConstraints(ala);
+  // INBO/VBP: 'brown' is no theme colour, so it stays dark on a dark page
+  const tagColor = useComputedColorScheme('light') === 'dark' ? 'rust.2' : 'brown';
 
   // These resolve to undefined until loaded — that's fine, we fall back to raw meta values
   const listType    = constraints?.listType?.find(t => t.value === meta.listType);
@@ -142,7 +145,7 @@ export function Summary({ meta, ...rest }: SummaryProps) {
         return (
           <MetaBadge
             key={tag}
-            color='brown'
+            color={tagColor}
             typeName='tag'
             typeValue={tagOption?.label ?? tag}
             icon={faTag}

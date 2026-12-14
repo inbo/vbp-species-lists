@@ -1,20 +1,9 @@
 .link {
-  @mixin light {
-    color: var(--mantine-primary-color-filled);
-  }
-
-  @mixin dark {
-    color: white;
-  }
+  /* INBO/VBP: the portal's link colours, see cssVariablesResolver in @inbo/vbp-branding */
+  color: var(--vbp-link);
 
   &:hover {
-    @mixin light {
-      color: var(--mantine-color-rust-6);
-    }
-
-    @mixin dark {
-      color: var(--mantine-color-flamingo-4);
-    }
+    color: var(--vbp-link-hover);
   }
 }
 

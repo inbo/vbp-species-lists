@@ -305,7 +305,8 @@ export function ListMeta({
             inputWrapperOrder={['label', 'input', 'description', 'error']}
             styles={{
               description: {
-                color: '#343a40',
+                // INBO/VBP: light-dark() for the dark mode
+                color: 'light-dark(#343a40, var(--mantine-color-dark-1))',
                 fontSize: '0.875rem',
                 marginTop: '4px',
               },
@@ -449,7 +450,7 @@ export function ListMeta({
                   style={{
                     padding: '2rem',
                     borderRadius: '10px',
-                    border: '1px solid #ccc',
+                    border: '1px solid light-dark(#ccc, var(--mantine-color-dark-4))',
                     width: '500px',
                     maxWidth: '90%',
                   }}

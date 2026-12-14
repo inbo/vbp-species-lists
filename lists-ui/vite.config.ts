@@ -4,6 +4,7 @@ import { resolve } from 'path';
 import { defineConfig, loadEnv, Plugin } from 'vite';
 import svgr from 'vite-plugin-svgr';
 import { runtimeConfigPlugin } from './viteRuntimeConfigPlugin';
+import { themeInitScript } from '@inbo/vbp-branding/theme';
 
 /**
  * Dev only. In production a root app serves the auth service worker at the site
@@ -28,6 +29,17 @@ const authServiceWorker = (): Plugin => ({
     });
   },
 });
+/**
+ * INBO/VBP: the colour theme and light/dark mode chosen on the portal's profile
+ * page, applied before the first paint by the script every VBP page inlines
+ * (MantineProvider takes over, see vbpColorSchemeManager).
+ */
+const vbpThemeInit = (): Plugin => ({
+  name: "vbp-theme-init",
+  transformIndexHtml: () => [
+    { tag: "script", children: themeInitScript, injectTo: "head-prepend" },
+  ],
+});
 const { version } = JSON.parse(readFileSync('./package.json', 'utf-8'))
 
 export default ({ mode }: { mode: string }) => {
@@ -44,7 +56,7 @@ export default ({ mode }: { mode: string }) => {
   return defineConfig({
     // INBO/VBP deploys under a path prefix (VITE_BASE_PATH=/lists/); upstream always builds at "/"
     base: process.env.VITE_BASE_PATH || '/',
-    plugins: [react(), svgr(), runtimeConfigPlugin(), authServiceWorker()],
+    plugins: [react(), svgr(), runtimeConfigPlugin(), authServiceWorker(), vbpThemeInit()],
     resolve: {
       alias: {
         "#": "/src",
