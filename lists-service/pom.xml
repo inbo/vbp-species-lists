@@ -15,6 +15,8 @@
   <description>REST and GraphQL APIs for managing and searching species lists</description>
   <properties>
     <java.version>21</java.version>
+    <!-- Overrides the Tomcat version of Spring Boot, remove once the parent ships the same or a newer one -->
+    <tomcat.version>11.0.30</tomcat.version>
   </properties>
 
   <repositories>
