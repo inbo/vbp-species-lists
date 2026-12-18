@@ -17,6 +17,8 @@
     <java.version>21</java.version>
     <!-- Overrides the Tomcat version of Spring Boot, remove once the parent ships the same or a newer one -->
     <tomcat.version>11.0.30</tomcat.version>
+    <!-- CVE-2026-84939. Overrides the FreeMarker version of Spring Boot, remove once the parent ships the same or a newer one -->
+    <freemarker.version>2.3.35</freemarker.version>
   </properties>
 
   <repositories>
@@ -70,6 +72,12 @@
         <groupId>org.eclipse.parsson</groupId>
         <artifactId>parsson</artifactId>
         <version>1.1.9</version>
+      </dependency>
+      <!-- CVE-2026-8763, CVE-2025-14813, CVE-2026-5598, CVE-2026-13506: ala-ws-security brings in 1.83 -->
+      <dependency>
+        <groupId>org.bouncycastle</groupId>
+        <artifactId>bcprov-jdk18on</artifactId>
+        <version>1.85</version>
       </dependency>
     </dependencies>
   </dependencyManagement>
